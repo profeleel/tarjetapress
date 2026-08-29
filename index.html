@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Digital - Luis Eutimio Pastrana Polania</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #0d0d1a; 
+            background-image: radial-gradient(circle at 50% 20%, #1a1a3a 0%, #080812 100%);
+            min-height: 100vh;
+        }
+        .font-playfair { 
+            font-family: 'Playfair Display', serif; 
+        }
+        .blue-gradient { 
+            background: linear-gradient(145deg, #0B0B42, #050521); 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15), inset 0 1px 1px rgba(180, 180, 255, 0.3); 
+            transition: all 0.2s ease-in-out;
+        }
+        .blue-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(11, 11, 66, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+        }
+        .button-3d:active { 
+            transform: translateY(2px) !important; 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important; 
+        }
+        .name-color { 
+            color: #0B0B42; 
+        }
+        .icon-bg { 
+            background: linear-gradient(145deg, #0B0B42, #050521); 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.2), inset 0 -1px 1px rgba(0,0,0,0.2); 
+        }
+        .icon-color { 
+            color: #ffffff; 
+        }
+        .logo-gradient { 
+            fill: #0B0B42; 
+        }
+        .install-tab-active { 
+            border-bottom-width: 2px; 
+            border-color: #0B0B42; 
+            color: #0B0B42; 
+            font-weight: 600;
+        }
+        .course-details { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.4s ease-in-out, padding 0.3s ease-in-out, opacity 0.3s ease-in-out; 
+            opacity: 0;
+        }
+        .course-details.open { 
+            max-height: 800px; 
+            padding-top: 0.75rem; 
+            padding-bottom: 0.75rem; 
+            opacity: 1;
+        }
+
+        /* Modal animations */
+        .modal-backdrop {
+            transition: opacity 0.25s ease-in-out;
+        }
+        .modal-backdrop.hidden {
+            opacity: 0;
+            pointer-events: none;
+            display: flex !important;
+            visibility: hidden;
+        }
+        .modal-backdrop:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-card {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal-backdrop.hidden .modal-card {
+            transform: scale(0.9) translateY(10px);
+        }
+        .modal-backdrop:not(.hidden) .modal-card {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Scrollbar custom for popup */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #0B0B42;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
+
+    <div class="w-full sm:max-w-sm mx-auto bg-white min-h-screen sm:min-h-0 rounded-none sm:rounded-3xl overflow-hidden relative shadow-2xl transition-all duration-300">
+        
+        <!-- Header Quick Action Buttons -->
+        <a href="#" id="installButton" title="Instalar App" class="absolute top-4 left-4 z-20 w-12 h-12 bg-black/30 hover:bg-black/40 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center text-white transition-all transform active:scale-95 shadow-lg">
+            <i class="fas fa-mobile-screen-button text-xl"></i>
+        </a>
+        <a href="tel:+573014205132" title="Llamar" class="absolute top-4 right-4 z-20 w-12 h-12 bg-black/30 hover:bg-black/40 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center text-white transition-all transform active:scale-95 shadow-lg">
+            <i class="fas fa-phone-alt text-xl"></i>
+        </a>
+
+        <!-- Profile Banner & Info (Fixed layout overlap) -->
+        <div class="relative text-center pb-6 bg-white">
+            <div class="relative w-full h-72 sm:h-80 bg-slate-900 overflow-hidden">
+                <img src="https://i.postimg.cc/bvqy2BbQ/Gemini-Generated-Image-r3cpskr3cpskr3cp.jpg" 
+                     alt="Luis Eutimio Pastrana Polania" 
+                     onerror="this.src='https://placehold.co/400x400/0B0B42/ffffff?text=Luis+Eutimio+Pastrana';"
+                     class="w-full h-full object-cover object-top">
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/80 to-transparent"></div>
+            </div>
+            
+            <div class="relative z-10 -mt-8 px-4 flex flex-col items-center justify-center space-y-2">
+                <h1 class="font-playfair text-xl sm:text-2xl tracking-widest uppercase name-color leading-snug">
+                    <span class="block font-light">Luis Eutimio</span> 
+                    <span class="block font-bold mt-0.5">Pastrana Polania</span>
+                </h1>
+                <p class="text-xs sm:text-sm tracking-[0.2em] text-[#0B0B42] font-semibold uppercase pt-1">
+                    Médico Sexólogo
+                </p>
+                <h2 class="text-lg sm:text-xl font-light text-[#0B0B42] pt-2 font-playfair italic">¡Bienvenida(o)!</h2>
+            </div>
+        </div>
+
+        <!-- Main Interactive Links / Buttons -->
+        <div class="p-6 pt-2 space-y-4 bg-white rounded-b-3xl">
+            <!-- WhatsApp Link -->
+            <a href="https://wa.me/573014205132" target="_blank" rel="noopener noreferrer" class="relative flex items-center h-14 rounded-full blue-gradient button-3d group overflow-hidden">
+                <div class="absolute left-0 w-14 h-14 rounded-full flex items-center justify-center icon-bg group-hover:scale-105 transition-transform">
+                    <i class="fab fa-whatsapp text-3xl icon-color"></i>
+                </div>
+                <span class="w-full pl-14 text-center text-white font-semibold tracking-wider text-sm uppercase">WhatsApp</span>
+            </a>
+
+            <!-- Schedule Modal Button -->
+            <button id="scheduleButton" class="w-full relative flex items-center h-14 rounded-full blue-gradient button-3d group overflow-hidden text-left">
+                <div class="absolute left-0 w-14 h-14 rounded-full flex items-center justify-center icon-bg group-hover:scale-105 transition-transform">
+                    <i class="fas fa-clock text-2xl icon-color"></i>
+                </div>
+                <span class="w-full pl-14 text-center text-white font-semibold tracking-wider text-sm uppercase">Horario</span>
+            </button>
+
+            <!-- Courses Modal Button -->
+            <button id="coursesButton" class="w-full relative flex items-center h-14 rounded-full blue-gradient button-3d group overflow-hidden text-left">
+                <div class="absolute left-0 w-14 h-14 rounded-full flex items-center justify-center icon-bg group-hover:scale-105 transition-transform">
+                    <i class="fas fa-graduation-cap text-2xl icon-color"></i>
+                </div>
+                <span class="w-full pl-14 text-center text-white font-semibold tracking-wider text-sm uppercase">Cursos</span>
+            </button>
+
+            <!-- Procedures Modal Button -->
+            <button id="proceduresButton" class="w-full relative flex items-center h-14 rounded-full blue-gradient button-3d group overflow-hidden text-left">
+                <div class="absolute left-0 w-14 h-14 rounded-full flex items-center justify-center icon-bg group-hover:scale-105 transition-transform">
+                    <i class="fas fa-fill-drip text-2xl icon-color -rotate-45"></i>
+                </div>
+                <span class="w-full pl-14 text-center text-white font-semibold tracking-wider text-sm uppercase">Procedimientos</span>
+            </button>
+
+            <!-- QR Modal Button -->
+            <button id="qrButton" class="w-full relative flex items-center h-14 rounded-full blue-gradient button-3d group overflow-hidden text-left">
+                <div class="absolute left-0 w-14 h-14 rounded-full flex items-center justify-center icon-bg group-hover:scale-105 transition-transform">
+                    <i class="fas fa-qrcode text-2xl icon-color"></i>
+                </div>
+                <span class="w-full pl-14 text-center text-white font-semibold tracking-wider text-sm uppercase">Compartir QR</span>
+            </button>
+        </div>
+        
+        <!-- Subtle Footer Signature -->
+        <div class="pb-4 text-center text-[10px] text-gray-400 font-light">
+            © <span id="currentYear"></span> Luis Eutimio Pastrana Polania
+        </div>
+    </div>
+
+    <!-- Schedule Popup Modal -->
+    <div id="schedulePopup" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-card bg-[#FFFBF5] rounded-2xl p-6 shadow-2xl relative max-w-sm w-full border border-amber-100">
+            <button id="closeSchedulePopup" class="absolute top-3 right-3 text-[#0B0B42] hover:bg-[#0B0B42]/10 w-8 h-8 rounded-full flex items-center justify-center text-xl transition-colors">&times;</button>
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 bg-[#0B0B42]/10 rounded-full flex items-center justify-center mx-auto mb-2 text-[#0B0B42]">
+                    <i class="fas fa-clock text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-playfair text-[#0B0B42]">Nuestro Horario</h3>
+            </div>
+            <div class="space-y-3 text-sm text-gray-700">
+                <div class="flex justify-between items-center border-b border-gray-200 pb-2.5">
+                    <span class="font-medium">Lunes a Jueves</span> 
+                    <span class="font-semibold text-[#0B0B42]">6:00 PM - 9:00 PM</span>
+                </div>
+                <div class="flex justify-between items-center text-xs text-gray-500 pt-1">
+                    <span>Viernes a Domingo y Festivos</span>
+                    <span class="italic">Cerrado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Popup Modal -->
+    <div id="qrPopup" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-card bg-[#FFFBF5] rounded-2xl p-6 text-center shadow-2xl relative max-w-xs w-full border border-amber-100">
+            <button id="closeQrPopup" class="absolute top-3 right-3 text-[#0B0B42] hover:bg-[#0B0B42]/10 w-8 h-8 rounded-full flex items-center justify-center text-xl transition-colors">&times;</button>
+            <h3 class="text-xl font-bold mb-1 font-playfair text-[#0B0B42]">Escanea para Compartir</h3>
+            <p class="text-xs text-gray-500 mb-4">Apunta con la cámara de tu teléfono</p>
+            <div class="p-3 bg-white rounded-xl shadow-inner border border-gray-100 mb-4 inline-block">
+                <img src="https://i.postimg.cc/MpqfXCLR/qr-tarjeta.png" 
+                     alt="Código QR de la Tarjeta" 
+                     onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(window.location.href);"
+                     class="w-48 h-48 mx-auto object-contain">
+            </div>
+            <button id="copyLinkBtn" class="w-full py-2 px-4 bg-[#0B0B42] text-white text-xs font-semibold rounded-lg shadow hover:bg-[#050521] transition-colors flex items-center justify-center space-x-2">
+                <i class="fas fa-link"></i>
+                <span id="copyBtnText">Copiar Enlace</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Procedures Popup Modal -->
+    <div id="proceduresPopup" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-card bg-[#FFFBF5] rounded-2xl p-6 shadow-2xl relative max-w-sm w-full border border-amber-100">
+            <button id="closeProceduresPopup" class="absolute top-3 right-3 text-[#0B0B42] hover:bg-[#0B0B42]/10 w-8 h-8 rounded-full flex items-center justify-center text-xl transition-colors">&times;</button>
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 bg-[#0B0B42]/10 rounded-full flex items-center justify-center mx-auto mb-2 text-[#0B0B42]">
+                    <i class="fas fa-file-signature text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-playfair text-[#0B0B42]">Procedimientos</h3>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div class="p-3 bg-white rounded-xl border border-gray-200 shadow-sm text-gray-700">
+                    <h4 class="font-bold text-[#0B0B42] flex items-center space-x-2">
+                        <i class="fas fa-graduation-cap text-xs"></i>
+                        <span>Asesoría Académica</span>
+                    </h4>
+                    <p class="text-xs text-gray-600 mt-1">Acompañamiento personalizado en gestión de proyectos educativos e investigación.</p>
+                </div>
+                <div class="p-3 bg-white rounded-xl border border-gray-200 shadow-sm text-gray-700">
+                    <h4 class="font-bold text-[#0B0B42] flex items-center space-x-2">
+                        <i class="fas fa-certificate text-xs"></i>
+                        <span>Certificaciones y Convenios</span>
+                    </h4>
+                    <p class="text-xs text-gray-600 mt-1">Trámites institucionales y validación de planes de formación docente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Popup Modal -->
+    <div id="coursesPopup" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-card bg-[#FFFBF5] rounded-2xl p-6 shadow-2xl relative max-w-sm w-full max-h-[85vh] flex flex-col border border-amber-100">
+            <button id="closeCoursesPopup" class="absolute top-3 right-3 text-[#0B0B42] hover:bg-[#0B0B42]/10 w-8 h-8 rounded-full flex items-center justify-center text-xl transition-colors z-10">&times;</button>
+            
+            <div class="text-center mb-4 shrink-0">
+                <div class="w-12 h-12 bg-[#0B0B42]/10 rounded-full flex items-center justify-center mx-auto mb-2 text-[#0B0B42]">
+                    <i class="fas fa-book-open text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold font-playfair text-[#0B0B42]">Oferta de Cursos</h3>
+                <p class="text-xs text-gray-500">Programas de formación especializada</p>
+            </div>
+
+            <div class="space-y-4 overflow-y-auto pr-1 custom-scrollbar grow">
+                <!-- Course 1 -->
+                <div class="border border-[#0B0B42]/30 bg-white rounded-xl p-4 shadow-sm transition-all hover:border-[#0B0B42]">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-[#0B0B42] text-sm pr-2">Inteligencia Artificial Generativa</h4>
+                        <span class="px-2 py-0.5 bg-blue-100 text-[#0B0B42] text-[10px] font-bold rounded-full uppercase shrink-0">Nuevo</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Aprende a dominar las herramientas generativas más avanzadas.</p>
+                    
+                    <button class="course-info-toggle text-xs text-[#0B0B42] font-bold mt-3 flex items-center space-x-1 hover:underline focus:outline-none">
+                        <span class="toggle-text">MÁS INFO</span>
+                        <i class="fas fa-chevron-right text-[10px] transform transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div class="course-details text-xs text-gray-600">
+                        <div class="pt-2 border-t border-gray-100 space-y-1.5 font-light">
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Introducción a la IA Generativa</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Uso de modelos de lenguaje (LLMs)</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Ingeniería de prompts avanzada</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Generación de texto, imágenes, audio y video</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Automatización de contenidos educativos</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Creación de asistentes virtuales y chatbots</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="border border-[#0B0B42]/30 bg-white rounded-xl p-4 shadow-sm transition-all hover:border-[#0B0B42]">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-bold text-[#0B0B42] text-sm pr-2">Procesamiento de Lenguaje Natural</h4>
+                        <span class="px-2 py-0.5 bg-indigo-100 text-[#0B0B42] text-[10px] font-bold rounded-full uppercase shrink-0">Popular</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">Análisis lingüístico e integración computacional.</p>
+                    
+                    <button class="course-info-toggle text-xs text-[#0B0B42] font-bold mt-3 flex items-center space-x-1 hover:underline focus:outline-none">
+                        <span class="toggle-text">MÁS INFO</span>
+                        <i class="fas fa-chevron-right text-[10px] transform transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div class="course-details text-xs text-gray-600">
+                        <div class="pt-2 border-t border-gray-100 space-y-1.5 font-light">
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Fundamentos del PLN</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Análisis de sentimientos</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Clasificación de textos</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Resumen automático de documentos</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Traducción automática</span></p>
+                            <p class="flex items-center space-x-2"><i class="fas fa-check text-green-600 text-[10px]"></i><span>Sistemas conversacionales inteligentes</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install PWA Popup Modal -->
+    <div id="installPopup" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden">
+        <div class="modal-card bg-[#FFFBF5] rounded-2xl p-6 shadow-2xl relative max-w-sm w-full border border-amber-100">
+            <button id="closeInstallPopup" class="absolute top-3 right-3 text-[#0B0B42] hover:bg-[#0B0B42]/10 w-8 h-8 rounded-full flex items-center justify-center text-xl transition-colors">&times;</button>
+            
+            <div class="text-center mb-4">
+                <div class="w-12 h-12 bg-[#0B0B42]/10 rounded-full flex items-center justify-center mx-auto mb-2 text-[#0B0B42]">
+                    <i class="fas fa-download text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-[#0B0B42]">Instalar en Dispositivo</h3>
+                <p class="text-xs text-gray-500 mt-1">Guarda esta tarjeta en tu pantalla de inicio</p>
+            </div>
+
+            <!-- Operating System Tabs -->
+            <div class="flex border-b border-gray-200 mb-4 text-center">
+                <button id="iosTab" class="flex-1 pb-2 text-sm install-tab-active flex items-center justify-center space-x-2 transition-colors">
+                    <i class="fab fa-apple text-base"></i>
+                    <span>iOS</span>
+                </button>
+                <button id="androidTab" class="flex-1 pb-2 text-sm text-gray-500 hover:text-[#0B0B42] flex items-center justify-center space-x-2 transition-colors">
+                    <i class="fab fa-android text-base"></i>
+                    <span>Android</span>
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="iosInstructions" class="text-sm text-gray-700 bg-white p-4 rounded-xl border border-gray-100 shadow-sm space-y-2">
+                <div class="flex items-start space-x-3">
+                    <span class="w-6 h-6 rounded-full bg-[#0B0B42] text-white flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                    <p class="text-xs">Toca el botón <strong>Compartir</strong> <i class="fas fa-share-from-square text-[#0B0B42]"></i> en la barra inferior del navegador Safari.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <span class="w-6 h-6 rounded-full bg-[#0B0B42] text-white flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                    <p class="text-xs">Desplázate hacia abajo y selecciona <strong>"Añadir a pantalla de inicio"</strong> <i class="far fa-plus-square text-[#0B0B42]"></i>.</p>
+                </div>
+            </div>
+
+            <div id="androidInstructions" class="hidden text-sm text-gray-700 bg-white p-4 rounded-xl border border-gray-100 shadow-sm space-y-2">
+                <div class="flex items-start space-x-3">
+                    <span class="w-6 h-6 rounded-full bg-[#0B0B42] text-white flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                    <p class="text-xs">Toca el menú de los <strong>tres puntos</strong> <i class="fas fa-ellipsis-vertical text-[#0B0B42]"></i> en la esquina superior derecha de Chrome.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <span class="w-6 h-6 rounded-full bg-[#0B0B42] text-white flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                    <p class="text-xs">Selecciona <strong>"Añadir a la pantalla de inicio"</strong> o <strong>"Instalar aplicación"</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set dynamic current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Helper functions for modal management
+        const openPopup = (id) => {
+            const popup = document.getElementById(id);
+            if (popup) {
+                popup.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // prevent scrolling behind modal
+            }
+        };
+
+        const closePopup = (id) => {
+            const popup = document.getElementById(id);
+            if (popup) {
+                popup.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        };
+
+        // Modal Triggers
+        document.getElementById('scheduleButton').onclick = (e) => { e.preventDefault(); openPopup('schedulePopup'); };
+        document.getElementById('closeSchedulePopup').onclick = () => closePopup('schedulePopup');
+
+        document.getElementById('qrButton').onclick = (e) => { e.preventDefault(); openPopup('qrPopup'); };
+        document.getElementById('closeQrPopup').onclick = () => closePopup('qrPopup');
+
+        document.getElementById('coursesButton').onclick = (e) => { e.preventDefault(); openPopup('coursesPopup'); };
+        document.getElementById('closeCoursesPopup').onclick = () => closePopup('coursesPopup');
+
+        document.getElementById('proceduresButton').onclick = (e) => { e.preventDefault(); openPopup('proceduresPopup'); };
+        document.getElementById('closeProceduresPopup').onclick = () => closePopup('proceduresPopup');
+
+        document.getElementById('installButton').onclick = (e) => { e.preventDefault(); openPopup('installPopup'); };
+        document.getElementById('closeInstallPopup').onclick = () => closePopup('installPopup');
+
+        // Close modal when clicking outside modal contents
+        document.querySelectorAll('.modal-backdrop').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closePopup(modal.id);
+                }
+            });
+        });
+
+        // Close active modal on Escape key press
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(modal => {
+                    closePopup(modal.id);
+                });
+            }
+        });
+
+        // Course Accordion Toggles
+        document.querySelectorAll('.course-info-toggle').forEach(btn => {
+            btn.onclick = () => {
+                const details = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                const textSpan = btn.querySelector('.toggle-text');
+
+                const isOpen = details.classList.contains('open');
+                
+                if (isOpen) {
+                    details.classList.remove('open');
+                    if (icon) icon.style.transform = 'rotate(0deg)';
+                    if (textSpan) textSpan.textContent = 'MÁS INFO';
+                } else {
+                    details.classList.add('open');
+                    if (icon) icon.style.transform = 'rotate(90deg)';
+                    if (textSpan) textSpan.textContent = 'MENOS INFO';
+                }
+            };
+        });
+
+        // OS Installation Tab Switching
+        const iosTab = document.getElementById('iosTab');
+        const androidTab = document.getElementById('androidTab');
+        const iosInstructions = document.getElementById('iosInstructions');
+        const androidInstructions = document.getElementById('androidInstructions');
+
+        iosTab.onclick = () => {
+            iosInstructions.classList.remove('hidden');
+            androidInstructions.classList.add('hidden');
+            iosTab.classList.add('install-tab-active');
+            iosTab.classList.remove('text-gray-500');
+            androidTab.classList.remove('install-tab-active');
+            androidTab.classList.add('text-gray-500');
+        };
+
+        androidTab.onclick = () => {
+            androidInstructions.classList.remove('hidden');
+            iosInstructions.classList.add('hidden');
+            androidTab.classList.add('install-tab-active');
+            androidTab.classList.remove('text-gray-500');
+            iosTab.classList.remove('install-tab-active');
+            iosTab.classList.add('text-gray-500');
+        };
+
+        // Copy QR Link Feature
+        const copyBtn = document.getElementById('copyLinkBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        if (copyBtn) {
+            copyBtn.onclick = () => {
+                const url = window.location.href;
+                const tempInput = document.createElement('input');
+                tempInput.value = url;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                
+                try {
+                    document.execCommand('copy');
+                    copyBtnText.textContent = '¡Enlace Copiado!';
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'Copiar Enlace';
+                    }, 2000);
+                } catch (err) {
+                    console.error('Error al copiar el enlace:', err);
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            };
+        }
+    </script>
+</body>
+</html>
